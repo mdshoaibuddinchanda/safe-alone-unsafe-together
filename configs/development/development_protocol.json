@@ -1,0 +1,140 @@
+{
+  "additional_storage_bytes": 150000000000,
+  "budgets": {
+    "IBN": [
+      131072,
+      524288,
+      1048576
+    ],
+    "LL0": [
+      524288,
+      1048576,
+      2097152
+    ],
+    "LLW": [
+      524288,
+      1048576,
+      2097152
+    ]
+  },
+  "code_sha256": {
+    "prepare.py": "b49102b525d8c2708f1967e63454f6476c7b70d0c36a2aa1866bead5f13f962d",
+    "study_env.py": "95a7b8c8e8a034cfa89656ac02946a0c16d6f4ee26aeb4eb2734d87d358a30a9"
+  },
+  "competence": {
+    "IB": 0.9,
+    "LL": 0.6,
+    "classification": "point estimate on 200 disjoint clean resets; report exact CI and threshold sensitivity"
+  },
+  "contiguous_gap": 0,
+  "development_attempt_cap": 30,
+  "development_selection": "All 3 PPO budgets per variant retained. DQN exploratory only. Select no configuration using compound outcomes. Stop for numerical instability or resource breach; no favorable-seed replacement.",
+  "dqn_lr": 0.0001,
+  "durations": {
+    "IBN": [
+      2,
+      4
+    ],
+    "LL0": [
+      4,
+      8
+    ],
+    "LLW": [
+      4,
+      8
+    ]
+  },
+  "far_gap": "19 + reset_index % 6",
+  "fixed_onset_A": [
+    4,
+    12,
+    20
+  ],
+  "fixed_onset_B": "base+25+duration",
+  "horizons": {
+    "IBN": 120,
+    "LL0": 400,
+    "LLW": 400
+  },
+  "ib_threshold_sensitivity": [
+    0.8,
+    0.95
+  ],
+  "inference": "Training-seed blocks; bounded Hoeffding intervals, descriptive seed bootstrap sensitivity; Holm for prespecified secondary families",
+  "main_fit_cap": 270,
+  "main_gate": "Requires explicit START MAIN EXPERIMENT after measured forecast and final protocol review",
+  "manifest_sha256": {
+    "development_manifest.csv": "0032e906a43a56c9ebb3e14324b3d1333701e8fb5ff22e508cb1c68224cad408",
+    "evaluation_cells.csv": "dac82a1e361af2061b588a64af225c287e47115ef9fe0b6d784e6a7e8a4fb113",
+    "main_manifest_LOCKED.csv": "779654d05e281bb1d7e3393bce5872b55926a3378936f6a96e9e6e224f201a25"
+  },
+  "min_free_bytes": 40000000000,
+  "missing": "Invalid physics quarantined and counted; no replacement; missingness and bounds reported. Zero eligibility gives null conditional rate.",
+  "near_gap": "1 + reset_index % 6",
+  "noise": {
+    "bandwidth": "one draw per environment step, held over MuJoCo substeps",
+    "clipping": "native actuator bounds after mapping",
+    "model": "iid multiplicative uniform gain",
+    "rho": 0.2,
+    "stream_namespace": 61037,
+    "units": "dimensionless gain"
+  },
+  "phase_trigger": {
+    "IB": "first clean abs(angle)>=0.08, t=4..20; fallback 20",
+    "LL": "first clean y<=0.8 or vy<=-0.4, t=4..20; fallback 20"
+  },
+  "ppo_lr": 0.0003,
+  "primary": "R = success00 & success10 & success01 & safety_failure11; unconditional scheduled rate",
+  "primary_comparisons": "highest budget per variant, fixed hold duration short, equal anchors/bands; report R and near-far contrast vs historical 3pp",
+  "reset_rules": {
+    "competence": "22000000 + family*100000 + seed_block*1000 + reset_index; 200 per policy",
+    "competence_count": 200,
+    "outcome": "21000000 + family*100000 + seed_block*1000 + reset_index; LL0/LLW family=0, IBN=1",
+    "outcome_count": 12
+  },
+  "safety": "LL crash or horizontal exit; IBN native termination or abs(pole angle)>0.2",
+  "secondary": [
+    "S",
+    "L",
+    "T",
+    "eligibility",
+    "conditional R",
+    "prevented failures",
+    "16 safety patterns",
+    "exposure",
+    "recovery",
+    "coupling sensitivity",
+    "budget and schedule contrasts"
+  ],
+  "source_dirty_diff_sha256": "adbf5609f17bdf5b2fb9338f5b6acbaa1a9c178e5811a3eae9de46971e40c41d",
+  "source_git": "0e6f8da8611ecdc3b56222852cc56bc5738a18e0",
+  "source_lock_sha256": "45967346a7ddcd576e91239970b309639b9e48e32e89f278fa5ec7342ba29ee3",
+  "source_manifest_sha256": "b7d36b1cc21f58312fb7db70814ab037b082634434ebe824197b6d9822c99ef2",
+  "status": "DEVELOPMENT_AUTHORIZED_MAIN_LOCKED",
+  "task_success": "LL successful landing; IBN horizon survival, which overlaps safety definition",
+  "threshold_sensitivity": [
+    0.5,
+    0.7,
+    0.8
+  ],
+  "total_attempt_cap": 300,
+  "tracks": [
+    "LL0",
+    "LLW",
+    "IBN"
+  ],
+  "variants": [
+    "shared",
+    "shared_repeat",
+    "fork_A",
+    "fork_B"
+  ],
+  "version": 1,
+  "wall_hours": 1680,
+  "wind": {
+    "LL0": false,
+    "LLW": true,
+    "turbulence_power": 1.5,
+    "wind_power": 15.0
+  }
+}

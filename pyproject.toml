@@ -7,6 +7,7 @@ name = "rl-safety-research-kit"
 version = "0.1.0"
 description = "Reproducible counterfactual evaluation of compound failures in RL controllers"
 requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
 dependencies = [
   "numpy==2.3.5",
   "scipy==1.17.0",
@@ -21,7 +22,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-analysis = ["scikit-learn==1.8.0", "joblib==1.6.0", "threadpoolctl==3.8.0"]
 dev = ["pytest==9.1.1", "pytest-cov==7.0.0", "ruff==0.15.4"]
 
 [tool.setuptools]
@@ -37,9 +37,3 @@ addopts = "-ra --strict-markers"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-
-# Analysis scripts set thread limits and optional vendor paths before imports.
-[tool.ruff.lint.per-file-ignores]
-"scripts/generalization_diagnostics.py" = ["E402"]
-"scripts/generalization_models.py" = ["E402"]
-"scripts/redesign_models.py" = ["E402"]

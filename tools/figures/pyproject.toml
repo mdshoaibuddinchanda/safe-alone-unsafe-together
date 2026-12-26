@@ -1,0 +1,5 @@
+[project]
+name = "safe-alone-figure-tools"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.3.5", "matplotlib==3.11.2"]

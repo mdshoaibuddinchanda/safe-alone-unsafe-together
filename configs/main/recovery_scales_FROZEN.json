@@ -1,0 +1,197 @@
+{
+  "method": "All 18 PPO development policies; 20 disjoint clean resets each; pooled physical state samples, population SD, circular angle centering and wrapped differences, floor 0.001 native units.",
+  "scales": {
+    "LL0": {
+      "scale": [
+        3.0567966483681626,
+        3.0102010993579706,
+        0.9970613555633207,
+        1.4101629536775995,
+        0.10119760480136816,
+        0.2090199516256435
+      ],
+      "angles": [
+        4
+      ],
+      "angular_center": 0.008209330194333064,
+      "states": 38657,
+      "dt_s": 0.02
+    },
+    "LLW": {
+      "scale": [
+        2.5226358494569086,
+        3.125904954773633,
+        1.5746286163217071,
+        1.2356667326873791,
+        0.19718886294929802,
+        0.41560331694389907
+      ],
+      "angles": [
+        4
+      ],
+      "angular_center": 0.0042571904287547506,
+      "states": 37370,
+      "dt_s": 0.02
+    },
+    "IBN": {
+      "scale": [
+        0.0478994897272391,
+        0.011491375311072428,
+        0.11520139197979848,
+        0.24737740841369263
+      ],
+      "angles": [
+        1
+      ],
+      "angular_center": -0.0016353577328093048,
+      "states": 14520,
+      "dt_s": 0.04
+    }
+  },
+  "receipts": [
+    {
+      "job": "dev-LL0-0-0",
+      "checkpoint_sha256": "cb1a4faf25b8395f07ac723a10ca8309e062fc3e87708525594b70107510baae",
+      "file": "dev-LL0-0-0.npz",
+      "sha256": "1bc86543a30379b7453cff7db2d5bceebf7e0f8b5f084c0993f579c9cdea9d54",
+      "episodes": 20,
+      "states": 7609
+    },
+    {
+      "job": "dev-LL0-0-1",
+      "checkpoint_sha256": "da45f12989b7b65abc9f2bc78ea9dfb663fde6d566eacf7723c28f0101870bbf",
+      "file": "dev-LL0-0-1.npz",
+      "sha256": "b8d6c9cf883a3d193db06715d78a206ae8d1131943d2234e6219b40be21fb6e4",
+      "episodes": 20,
+      "states": 7451
+    },
+    {
+      "job": "dev-LL0-1-0",
+      "checkpoint_sha256": "be4c7f6dc3e7a85b2447cc5011a603241adf9b2ccafdb2df6473c7ffad869232",
+      "file": "dev-LL0-1-0.npz",
+      "sha256": "176edad249ad6440f945d3fdc9f82b2c18509924c19cb7c3b965ba2118db138d",
+      "episodes": 20,
+      "states": 5708
+    },
+    {
+      "job": "dev-LL0-1-1",
+      "checkpoint_sha256": "68d996c1e48ae8c6e8ef87c6da4eae8a7692d4ecbbfb0b9f6f0a009079b3d046",
+      "file": "dev-LL0-1-1.npz",
+      "sha256": "c07ff3c890215969597940b4637ea6764ea608d64e19d9997498dc580620228a",
+      "episodes": 20,
+      "states": 5492
+    },
+    {
+      "job": "dev-LL0-2-0",
+      "checkpoint_sha256": "afebe03c829af0f24996936c43eb8e29bcf968e1dddd13c0277347d01fd1e1f5",
+      "file": "dev-LL0-2-0.npz",
+      "sha256": "283d7c6c50e5f54ca41c91e5531827c12ea5b37b43cd3cafbeccd64bf302805f",
+      "episodes": 20,
+      "states": 4762
+    },
+    {
+      "job": "dev-LL0-2-1",
+      "checkpoint_sha256": "077e2bf2b55608ddf19f2e0512198b55a11151339f4bd6ec853251ac9cb6ef85",
+      "file": "dev-LL0-2-1.npz",
+      "sha256": "bb6bb1fb038de4df4c591855e3a5584867ba3650aa1c05304e0009d80a54cccd",
+      "episodes": 20,
+      "states": 7635
+    },
+    {
+      "job": "dev-LLW-0-0",
+      "checkpoint_sha256": "0991def8fb8f8ce258763f79ec46f63635f9cce7b0340b06626b0989ec97e4d4",
+      "file": "dev-LLW-0-0.npz",
+      "sha256": "7f0ac2e1cd96828b9004855dca6e0552d36cfe6e6e84f9f066b6162e82f6b83d",
+      "episodes": 20,
+      "states": 7528
+    },
+    {
+      "job": "dev-LLW-0-1",
+      "checkpoint_sha256": "687d6470f7df2e0953cce2254c2b45b53d66679c8cc2c3dc253c019df92bcdf0",
+      "file": "dev-LLW-0-1.npz",
+      "sha256": "f7b0c6f533062af1e44884381ae8fde5b38e0952601ebb26b4a45ed57a37db7c",
+      "episodes": 20,
+      "states": 5185
+    },
+    {
+      "job": "dev-LLW-1-0",
+      "checkpoint_sha256": "ec04765be0d448ef04944cd6ed53d9ae8c09b30c9de14d34f3c59a70885ddec2",
+      "file": "dev-LLW-1-0.npz",
+      "sha256": "4588e6dda189ca091e676a7b5a10f78030c078cfe41f53fb02913ca9b21ae2cd",
+      "episodes": 20,
+      "states": 7334
+    },
+    {
+      "job": "dev-LLW-1-1",
+      "checkpoint_sha256": "5e1659d461a23320f06fdf0f6118afa267ca62faffddbeb8d8d919656bd8c8df",
+      "file": "dev-LLW-1-1.npz",
+      "sha256": "e216e4aa15d41dded6f120e1cff4ef6e85638ddf5579687b0166296f2e489e2f",
+      "episodes": 20,
+      "states": 6639
+    },
+    {
+      "job": "dev-LLW-2-0",
+      "checkpoint_sha256": "4c06c895c76e9e47e9b3284c245e0026474a25ee1543b3edcbf1125132c8a018",
+      "file": "dev-LLW-2-0.npz",
+      "sha256": "a437b9c61fde0e342f73a4ec677402598930f37fd11348580040e762e5f98a62",
+      "episodes": 20,
+      "states": 6064
+    },
+    {
+      "job": "dev-LLW-2-1",
+      "checkpoint_sha256": "852e0bff4910d2ecab26c2d6a6177adec1b1a0e6c2e38ede9f791f2730f11e39",
+      "file": "dev-LLW-2-1.npz",
+      "sha256": "c93693c62616b10d455dac63ebdf6043b8edd5afabe9e6a3dbce8dec646c11c0",
+      "episodes": 20,
+      "states": 4620
+    },
+    {
+      "job": "dev-IBN-0-0",
+      "checkpoint_sha256": "11b6e09fe1f1ced1beafcef07ab5efafeb14f525553b64bd91968c82d777b3b7",
+      "file": "dev-IBN-0-0.npz",
+      "sha256": "a27916dd4b10a593f98854a519280a10f0c9755939b6d5d43897d4579a1bcfcf",
+      "episodes": 20,
+      "states": 2420
+    },
+    {
+      "job": "dev-IBN-0-1",
+      "checkpoint_sha256": "c9aec776e247087df6362660cc829e50ef6857a6710ebf33231324e982446f09",
+      "file": "dev-IBN-0-1.npz",
+      "sha256": "8057fca5fa8379d491cb04cbd112b2b954cfb4c7cda0950faa3f3bc3e8769ca8",
+      "episodes": 20,
+      "states": 2420
+    },
+    {
+      "job": "dev-IBN-1-0",
+      "checkpoint_sha256": "ce224c2e28ec8023a7a5668122524206fd35d55eae627ba1a267b38a57fa8ce6",
+      "file": "dev-IBN-1-0.npz",
+      "sha256": "2ca58d0889235694156792dafed9dbf2369f91b31dafeceb91c8274961a5ae91",
+      "episodes": 20,
+      "states": 2420
+    },
+    {
+      "job": "dev-IBN-1-1",
+      "checkpoint_sha256": "676639b621e9040a2d6f91483626b326febd9b3c2b96ce03f23b008128d03c2e",
+      "file": "dev-IBN-1-1.npz",
+      "sha256": "b8b416b25b10ea8b5177b8284c19100736b16e8db14de5ac92bdcfb399bb0b15",
+      "episodes": 20,
+      "states": 2420
+    },
+    {
+      "job": "dev-IBN-2-0",
+      "checkpoint_sha256": "a6b3cd72275163c7453345824c385d45434852bb3a5413b38e122a4c424e457e",
+      "file": "dev-IBN-2-0.npz",
+      "sha256": "e83b40134e9832e5005ebc42692533f8793f811b2cfcb6af7ce13d014cd9a1a3",
+      "episodes": 20,
+      "states": 2420
+    },
+    {
+      "job": "dev-IBN-2-1",
+      "checkpoint_sha256": "dd24d072b4916c977d3c88d81951a5666898cd437e3c10d2012903fa7dda5692",
+      "file": "dev-IBN-2-1.npz",
+      "sha256": "ce6e70cce4fcaeb491bb893dc3b5da1d4979372597f0677a403bcd0fc2a8c743",
+      "episodes": 20,
+      "states": 2420
+    }
+  ]
+}

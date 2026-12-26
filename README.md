@@ -1,74 +1,99 @@
 # Safe Alone, Unsafe Together
 
-![Safe Alone, Unsafe Together — reinforcement learning safety evaluation](assets/banner.svg)
+![Safe Alone, Unsafe Together](assets/banner.svg)
 
-Code for an exploratory study of compound disturbances in simulated reinforcement
-learning control. Matched four-arm evaluations measure failures observed only
-under the combined disturbance. The calibration did not justify the planned
-production study. Predictions and recovery features were explored after calibration
-and lack independent confirmation. No real-world safety guarantee is implied.
+This repository implements a matched four-arm audit of compound failures in reinforcement learning. It includes the frozen main configuration, simulator wrappers, policy training, evaluation, reconstruction and analysis code. The study uses simulated control tasks and provides no real-world safety guarantee.
 
-## Setup and inexpensive checks
+## Overview
 
-Use Python 3.12 and uv. Windows PowerShell commands are shown from the repository
-root. Linux and macOS native simulator installation can require system libraries.
-The lockfile pins dependencies. Box2D installation may require a C++ toolchain
-on platforms without a compatible wheel.
+The evaluator records safety failure and task completion in the clean, first-disturbance-only, second-disturbance-only and combined arms. It reconstructs original joint-only failures and failures restricted to successful control arms. The outputs retain scheduled and eligible denominators, exposure, recovery and coupling comparisons.
 
-```powershell
-uv sync --frozen --extra dev --extra analysis
-uv run --no-sync python scripts/quick_check.py
-uv run --no-sync python -m pytest -q
-uv run --no-sync python -m compileall -q src scripts
-uv run --no-sync python scripts/run_calibration.py --help
-```
+## Experimental design
 
-These commands do not train policies. The included manifest contains 504 input
-rows, of which 84 are calibration fits and 420 were planned but never run.
-The production runner is disabled. Generated outputs are ignored.
+The main protocol covers Lunar Lander with wind off and on, and a pendulum with indexed actuator noise. The two wind settings share one environment family. Each of nine track-budget groups has 30 independently trained PPO policies. The 48 schedule cells, 12 reset blocks and four couplings produce 622,080 scheduled quartets. Historical calibration and the feasibility pilot are separate development cohorts.
 
-## Calibration regeneration
+## Requirements
 
-Full regeneration is expensive and creates outputs. It requires an explicit
-authorization flag. The completed historical run used CPU execution and about
-9,043,968 training transitions. Hardware and simulator versions can affect
-numerical reproducibility. The following is an opt-in command for a new run:
+The frozen implementation uses Python 3.12, Windows and the CPU configuration in `uv.lock`. Gymnasium, Box2D, MuJoCo and PyTorch are installed by the locked environment. A GPU is not required. The full study used 32 GB installed RAM and approximately 50.5 GB of main-result storage, including checkpoints. Allow additional space for outputs and keep at least 40 GB free. Runtime and storage vary by machine.
+
+## Installation
 
 ```powershell
-New-Item -ItemType Directory -Force outputs/calibration/new-calibration
-uv run --no-sync python scripts/run_calibration.py --run-id new-calibration --authorize-calibration
+uv sync --locked --extra dev --python 3.12
+uv run --locked --extra dev python study/check_config.py
 ```
 
-The supervisor runs training, four-arm evaluation and finalization. Outputs
-are under `outputs/calibration/<run-id>`. To inspect a single task or the
-separate evaluation interface, use `scripts/run_fit.py --help` and
-`scripts/evaluate_calibration_fit.py --help`. Existing trained checkpoints
-are required for evaluation. The frozen production schedule is retained as
-input provenance only.
+The historical implementation has its own source snapshot and lockfile. Install it separately when reproducing those stages.
 
-## Analysis and evidence
+```powershell
+uv sync --project legacy --locked --extra dev --python 3.12
+uv run --project legacy --locked python legacy/scripts/verify_manifest.py
+Push-Location legacy
+try { uv run --locked --extra dev python -m pytest } finally { Pop-Location }
+```
 
-The completed evidence is retained separately and is not included in this
-code-only release. For historical replay, copy the complete run into
-`outputs/calibration/<run-id>/` in a disposable checkout. Preserve the original
-run ID for the scientific scripts, which use the historical ID by default.
-The finalizer additionally expects the historical
-`reports/METRIC_COMPLETENESS_FINAL.csv` and the run's
-`resource_summary.json`. Obtain these from the evidence custodian before
-running it. `scripts/finalize_calibration.py --run-id <run-id>` reconstructs
-calibration summaries from a run directory. The
-scientific analysis scripts in `scripts/` read the calibration run and produce
-reports under `reports/`. The redesign and generalization scripts operate on
-the retained intermediate landmark and prediction artifacts under
-`outputs/research_redesign/` and `outputs/generalization_audit/`. Inspect their
-module-level input paths before running them and preserve a copy of evidence
-because some scripts write their outputs in place. The original metric audit
-and environment/resource reports are evidence inputs, and cannot be recreated
-from source alone.
+## Quick start and testing
 
-Reading retained evidence does not retrain RL policies. Supervised predictor
-reconstruction can fit statistical models. Evidence replay and fresh training
-are different reproducibility checks. No public evidence archive or DOI is
-asserted here.
+```powershell
+uv run --locked --extra dev python -m pytest
+uv run --locked --extra dev python -m compileall -q src study tests
+```
 
-See `LICENSE_STATUS.md` for the unresolved source licensing decision.
+The tests use numerical fixtures and configuration checks. They do not launch training. The configuration check verifies the frozen protocol, source hashes, seed separation and schedule dimensions.
+
+## Running experiments
+
+The following commands initiate expensive work. Run them only with authorization and sufficient resources. The parallel supervisor uses six slots, a Windows execution lock and verified checkpoints.
+
+```powershell
+uv run --locked python study/parallel_supervisor.py --authorize-main
+```
+
+Restart the same command after an interruption. The supervisor validates existing results and resumes only verified checkpoints. Attempt and resource limits remain in force. Do not run multiple supervisors on the same output directory. The default output root is `outputs/`. Set `RL_SAFETY_OUTPUT` to an absolute alternative root if needed. A sequential supervisor is also available at `study/main_supervisor.py` with the same authorization flag.
+
+Historical calibration and the 24-fit feasibility pilot use the separate legacy environment. Create an isolated calibration run directory before launching the calibration supervisor.
+
+```powershell
+New-Item -ItemType Directory -Force outputs/calibration/historical
+uv run --project legacy --locked python legacy/scripts/run_calibration.py --run-id historical --authorize-calibration
+uv run --project legacy --locked python legacy/scripts/run_revision_pilot.py --authorize
+```
+
+These commands reproduce the historical procedures with their own locked implementation. They are not needed to inspect the main study. The legacy production path is disabled.
+
+## Evaluation and analysis
+
+The main supervisor performs training and the frozen four-arm evaluations. After a complete run, reconstruct the tables from locally generated records.
+
+```powershell
+uv run --locked python study/analyze_main.py
+uv run --locked python study/audit_evidence.py
+uv run --locked python study/scientific_summary.py
+uv run --locked python study/reconstruct.py
+uv run --locked python study/analysis_extensions.py
+uv run --locked python study/secondary_analysis.py
+uv run --locked python study/resources.py
+uv run --locked python study/prepare_figures.py
+```
+
+The deep audit reads and checks the trajectory shards. It can take substantial time and disk I/O. The analyses read only generated evidence and write derived tables under `outputs/main/tables/` and `outputs/main/audit/`.
+
+```powershell
+uv sync --project tools/figures --locked --python 3.12
+uv run --project tools/figures --locked python study/figures.py
+uv run --project tools/figures --locked python study/supp_figures.py
+```
+
+Figure generation reads the derived tables. The preparation command extracts the illustrative trajectory from the generated shards.
+
+## Data generation and outputs
+
+The simulator generates the trajectories. No external research dataset is required. The repository excludes trained policies, checkpoints, trajectory shards, result tables and logs. Main outputs are grouped under `outputs/main/` with `fits/`, `analysis/`, `audit/`, `tables/` and execution journals. Legacy outputs also reside under `outputs/`.
+
+## Reproducibility
+
+The original frozen protocol and manifest retain their recorded hashes and historical status. Source snapshot hashes are checked before execution. Training seeds are listed in the manifest, while reset blocks and coupling rules are defined in the evaluation code and configuration. Checkpoints are written atomically and verified before recovery. A different simulator build or platform can affect numerical reproducibility.
+
+## License
+
+The project code is distributed under the MIT license in `LICENSE`. Third-party dependencies retain their own licenses.
