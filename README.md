@@ -86,6 +86,16 @@ uv run --project tools/figures --locked python study/supp_figures.py
 
 Figure generation reads the derived tables. The preparation command extracts the illustrative trajectory from the generated shards.
 
+The marginal-bound tables use the shared-stream rows of the policy-cell file.
+They report pooled and policy-cell-weighted identification limits, observed
+events, signed factorial contrasts and violations. These descriptive plug-in
+bounds are not confidence intervals. After running analyze_main.py:
+
+    uv run --locked python study/build_marginal_tables.py --input outputs/main/analysis/policy_cell_metrics.csv --out outputs/main/tables/marginal --tex outputs/main/tables/marginal/bounds_tables.tex
+
+This also produces policy, condition, policy-by-condition and grouped CSV
+tables. It requires complete valid cells and does not run a simulator.
+
 ## Data generation and outputs
 
 The simulator generates the trajectories. No external research dataset is required. The repository excludes trained policies, checkpoints, trajectory shards, result tables and logs. Main outputs are grouped under `outputs/main/` with `fits/`, `analysis/`, `audit/`, `tables/` and execution journals. Legacy outputs also reside under `outputs/`.
